@@ -1,0 +1,33 @@
+# .github/workflows/pytest.yml
+
+name: Pytest CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        # Use the actions/checkout action to download your code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        # Use the actions/setup-python action to install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x' # Use the latest Python 3
+
+      - name: Install dependencies
+        run: |
+          # Install pytest for running tests
+          pip install pytest
+
+      - name: Run Pytest
+        # Execute pytest. It will automatically find and run the tests in test_streak.py
+        run: |
+          pytest
